@@ -336,7 +336,7 @@ if __name__ == "__main__":
     cfg = OmegaConf.load(args.config_yaml)
     cfg.framework.action_model.action_hidden_dim = 2560
 
-    cfg.framework.qwenvl.base_vlm = "./playground/Pretrained_models/Qwen3-VL-4B-Instruct"
+    cfg.framework.qwenvl.base_vlm = "/vhome/xyzhao/Qwen3-VL-4B-Instruct"
 
     # try get model
     model = Qwenvl_OFT(cfg)

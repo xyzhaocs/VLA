@@ -291,7 +291,7 @@ if __name__ == "__main__":
     except (ImportError, RuntimeError):
         pass
 
-    args.config_yaml = "./examples/Robotwin/train_files/starvla_cotrain_robotwin.yaml"
+    args.config_yaml = "./examples/LIBERO/train_files/starvla_cotrain_libero.yaml"
     cfg = OmegaConf.load(args.config_yaml)
     # cfg.framework.qwenvl.base_vlm = "./playground/Pretrained_models/Qwen3-VL-4B-Instruct-Action"
 

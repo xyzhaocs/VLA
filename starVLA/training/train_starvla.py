@@ -23,7 +23,7 @@ from typing import Tuple
 import numpy as np
 import torch
 import torch.distributed as dist
-import wandb
+import wandb, swanlab
 from accelerate import Accelerator, DeepSpeedPlugin, InitProcessGroupKwargs
 from accelerate.logging import get_logger
 from accelerate.utils import set_seed
@@ -158,11 +158,12 @@ class VLATrainer(TrainerUtils):
     def _init_wandb(self):
         """Initialize Weights & Biases."""
         if self.accelerator.is_main_process:
+            swanlab.sync_wandb()
             wandb.init(
                 name=self.config.run_id,
                 dir=os.path.join(self.config.output_dir, "wandb"),
                 project=self.config.wandb_project,
-                entity=self.config.wandb_entity,
+                # entity=self.config.wandb_entity,
                 group="vla-train",
             )
 
